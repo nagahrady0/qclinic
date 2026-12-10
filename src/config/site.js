@@ -7,7 +7,7 @@ export const SITE = {
   whatsappMessage: "مرحباً، أريد حجز موعد في العيادة",
 };
 
-export const siteUrl = "https://q-clinic.vercel.app/";
+export const siteUrl = "https://q-clinic.vercel.app";
 
 export const WHATSAPP_URL = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(
   SITE.whatsappMessage
