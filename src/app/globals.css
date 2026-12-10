@@ -1,26 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+/* يخلّي كلاس dark: يشتغل مع data-theme="dark" */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ===== الثيم الفاتح (الافتراضي) ===== */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #f7fafc;
+  --surface: #ffffff;
+  --foreground: #12395c;
+  --muted: #5b7185;
+  --border: #e2e8f0;
+  --primary: #0b5a8f;
+  --primary-foreground: #ffffff;
+  --topbar: #0a4f7d;
+  --topbar-foreground: #ffffff;
+    --op:rgba(0,0,0,.6);
+
+}
+
+/* ===== الثيم الداكن ===== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0b1620;
+  --surface: #101f2c;
+  --foreground: #e6f0f7;
+  --muted: #94a9ba;
+  --border: #1f3446;
+  --primary: #3aa0e0;
+  --primary-foreground: #06121b;
+  --topbar: #0d2a40;
+  --topbar-foreground: #e6f0f7;
+  --op:rgba(0,0,0,.9);
+
+  
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-op:var(--op);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-topbar: var(--topbar);
+  --color-topbar-foreground: var(--topbar-foreground);
+  --font-sans: var(--font-tajawal);
+
+ --text-section-title: clamp(1.75rem, 1.5rem + 1vw, 2.4rem);  /* About Me / Skills / Portfolio / Contact */
+
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+}
+
+
+#about{
+    margin-top: calc(100vh);
+}
+
+/* ===== الاسكرول ===== */
+
+/* فايرفوكس وغيره (غير كروم) */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) var(--background);
+  }
+}
+
+/* كروم وإيدج وسفاري */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted);
+  border-radius: 999px;
+  border: 3px solid var(--background);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(8px) }
+  to   { opacity: 1; transform: scale(1) translateY(0) }
+}
+.animate-fade-in { animation: fade-in 0.15s ease-out; }
+.animate-pop-in  { animation: pop-in 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+
+
+.active {
+  color: var(--primary);
 }
