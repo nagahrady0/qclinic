@@ -29,7 +29,7 @@ export const metadata = {
     "زراعة أسنان",
     "تجميل أسنان",
     "Dr. Q Clinic",
-  "دكتور عبدالقوي القياتي"
+  "دكتور عبدالقوي محمد القياتي"
   ],
   alternates: { canonical: "/" },
   openGraph: {
@@ -56,8 +56,8 @@ export const metadata = {
     images: ["/logo.png"],
   },
   robots: { index: true, follow: true },
-    verification: {
-    google: "i-xPsKLIMHewIeYku54-cojkMuZxFjbTtDqz72AyGfU",
+  verification: {
+    google: "XkOREUoqtcXb885UTsE6eLwviRowZBbm9RplPRMBGyg",
   },
 };
 
