@@ -57,7 +57,7 @@ export const metadata = {
   },
   robots: { index: true, follow: true },
   verification: {
-    google: "XkOREUoqtcXb885UTsE6eLwviRowZBbm9RplPRMBGyg",
+    google: "i-xPsKLIMHewIeYku54-cojkMuZxFjbTtDqz72AyGfU",
   },
 };
 
